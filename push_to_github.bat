@@ -1,5 +1,5 @@
 @echo off
-set "PATH=C:\Users\ASUS\AppData\Local\Programs\Git\cmd;C:\Users\ASUS\AppData\Local\Programs\Git\mingw64\bin;%PATH%"
+set "PATH=C:\Users\ASUS\AppData\Local\Programs\Git\cmd;C:\Users\ASUS\AppData\Local\Programs\Git\mingw64\bin;C:\Users\ASUS\AppData\Local\Programs\Git\usr\bin;%PATH%"
 cd /d "%~dp0"
 echo ======================================================
 echo   ExamEase - Pushing to GitHub
@@ -9,6 +9,6 @@ echo.
 git push -u origin main
 echo.
 echo ======================================================
-echo Finished! Check the output above.
+echo If it says 'Branch main set up to track remote branch main', it succeeded!
 echo ======================================================
 pause
