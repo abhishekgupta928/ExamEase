@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExamEase — Prepare better. Stay balanced.</title>
+  <meta name="description" content="A clean, dark cyber-minimalist student workspace. Balance deep study intervals, exam countdowns, notes hub, and daily wellness tracking.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#060a14',
+            surface: '#0b1324',
+            surfaceElevated: '#101c36',
+            surfaceHover: '#162548',
+            neon: {
+              cyan: '#00f0ff',
+              blue: '#0070f3',
+              glow: 'rgba(0, 240, 255, 0.3)',
+              purple: '#a855f7',
+              emerald: '#10b981',
+              amber: '#f59e0b',
+              rose: '#f43f5e'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif']
+          },
+          animation: {
+            'glow-pulse': 'glowPulse 4s ease-in-out infinite',
+            'float': 'float 5s ease-in-out infinite'
+          },
+          keyframes: {
+            glowPulse: {
+              '0%, 100%': { opacity: '0.3', filter: 'blur(50px)' },
+              '50%': { opacity: '0.7', filter: 'blur(70px)' }
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-8px)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #060a14; }
+    ::-webkit-scrollbar-thumb { background: #162548; border-radius: 999px; border: 1px solid rgba(0, 240, 255, 0.2); }
+    ::-webkit-scrollbar-thumb:hover { background: #00f0ff; }
+
+    /* Glassmorphism matching reference image */
+    .glass-card {
+      background: rgba(11, 19, 36, 0.75);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(0, 240, 255, 0.15);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    .glass-card:hover {
+      border-color: rgba(0, 240, 255, 0.35);
+      box-shadow: 0 15px 35px -10px rgba(0, 240, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+    .neon-pill {
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.35);
+    }
+    .active-nav-pill {
+      background: #00f0ff;
+      color: #060a14 !important;
+      font-weight: 700;
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.4);
+    }
+
+    /* Ambient Dot Background */
+    .bg-grid {
+      background-size: 32px 32px;
+      background-image: radial-gradient(circle, rgba(0, 240, 255, 0.07) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="bg-midnight text-slate-100 font-sans selection:bg-neon-cyan selection:text-midnight min-h-screen relative overflow-x-hidden">
+
+  <!-- Ambient Glowing Background Lighting (Directly from Reference) -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute -top-32 left-1/3 w-[650px] h-[650px] bg-cyan-500/15 rounded-full blur-[140px] animate-glow-pulse"></div>
+    <div class="absolute top-[45%] -right-24 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[150px]"></div>
+    <div class="absolute bottom-10 left-10 w-[550px] h-[550px] bg-purple-600/10 rounded-full blur-[160px]"></div>
+    <div class="absolute inset-0 bg-grid pointer-events-none opacity-50"></div>
+  </div>
+
+  <!-- TOP NAVIGATION BAR (Mirrors the sleek header in Reference Image) -->
+  <header class="sticky top-0 z-40 px-4 sm:px-8 py-3.5 glass-card border-b border-cyan-500/20 bg-midnight/80 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo on Left -->
+      <a href="javascript:void(0)" onclick="switchTab('dashboard')" class="flex items-center gap-2.5 font-display font-bold text-lg text-white group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-midnight font-extrabold shadow-lg shadow-cyan-500/30 group-hover:scale-105 transition-transform">
+          <i data-lucide="graduation-cap" class="w-5 h-5 text-midnight"></i>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="tracking-tight text-white font-extrabold">ExamEase</span>
+          <span class="hidden sm:inline-block text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/10 text-neon-cyan border border-cyan-500/30">Balanced v1.0</span>
+        </div>
+      </a>
+
+      <!-- Center Pill Navigation Menu (Desktop) -->
+      <nav class="hidden md:flex items-center gap-1.5 p-1 rounded-full glass-card border border-cyan-500/20 text-xs font-medium text-slate-300">
+        <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn px-4 py-1.5 rounded-full active-nav-pill transition-all">Overview</button>
+        <button onclick="switchTab('study')" id="nav-study" class="nav-btn px-4 py-1.5 rounded-full hover:text-neon-cyan transition-all">Study Timer</button>
+        <button onclick="switchTab('planner')" id="nav-planner" class="nav-btn px-4 py-1.5 rounded-full hover:text-neon-cyan transition-all">Planner & Exams</button>
+        <button onclick="switchTab('materials')" id="nav-materials" class="nav-btn px-4 py-1.5 rounded-full hover:text-neon-cyan transition-all">Notes Hub</button>
+        <button onclick="switchTab('wellness')" id="nav-wellness" class="nav-btn px-4 py-1.5 rounded-full hover:text-neon-cyan transition-all">Balance Track</button>
+        <button onclick="switchTab('seniors')" id="nav-seniors" class="nav-btn px-4 py-1.5 rounded-full hover:text-neon-cyan transition-all">Senior Connect</button>
+      </nav>
+
+      <!-- Right Action CTA Button (Matching "Let's Talk ↗" in reference) -->
+      <div class="flex items-center gap-3">
+        <button onclick="openFocusMode()" class="px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-midnight font-bold text-xs shadow-lg shadow-cyan-500/30 neon-pill flex items-center gap-1.5 transition-all transform hover:-translate-y-0.5">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>Zen Mode ↗</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Navigation Sub-bar -->
+    <div class="md:hidden flex overflow-x-auto pt-3 pb-1 gap-1.5 text-xs">
+      <button onclick="switchTab('dashboard')" class="mobile-nav-btn px-3 py-1 rounded-lg bg-cyan-400 text-midnight font-bold whitespace-nowrap">Overview</button>
+      <button onclick="switchTab('study')" class="mobile-nav-btn px-3 py-1 rounded-lg glass-card text-slate-300 whitespace-nowrap">Timer</button>
+      <button onclick="switchTab('planner')" class="mobile-nav-btn px-3 py-1 rounded-lg glass-card text-slate-300 whitespace-nowrap">Exams</button>
+      <button onclick="switchTab('materials')" class="mobile-nav-btn px-3 py-1 rounded-lg glass-card text-slate-300 whitespace-nowrap">Notes</button>
+      <button onclick="switchTab('wellness')" class="mobile-nav-btn px-3 py-1 rounded-lg glass-card text-slate-300 whitespace-nowrap">Balance</button>
+      <button onclick="switchTab('seniors')" class="mobile-nav-btn px-3 py-1 rounded-lg glass-card text-slate-300 whitespace-nowrap">Seniors</button>
+    </div>
+  </header>
+
+
+  <!-- MAIN CONTAINER (Spacious, Clean, Zero Clutter) -->
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16">
+
+    <!-- ======================================================== -->
+    <!-- TAB 1: OVERVIEW / HOME (Directly matching Reference Image) -->
+    <!-- ======================================================== -->
+    <div id="view-dashboard" class="tab-view space-y-16">
+      
+      <!-- HERO SECTION (Exact visual framing from user reference image) -->
+      <section class="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+        
+        <!-- Ambient Neon Glow Behind Laptop Visual -->
+        <div class="absolute -right-20 top-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-500/20 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          
+          <!-- Left Column: Typography & CTAs -->
+          <div class="lg:col-span-7 space-y-5">
+            
+            <!-- Top Availability Pill Badge (Matching reference "AVAILABLE FOR FREELANCE") -->
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-neon-cyan text-xs font-semibold backdrop-blur-md">
+              <span class="w-2 h-2 rounded-full bg-neon-cyan animate-ping"></span>
+              <span>PREPARE BETTER • STAY BALANCED</span>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-display text-white tracking-tight leading-tight">
+              Master Your Finals,<br>
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon-cyan via-cyan-300 to-blue-400 drop-shadow-[0_0_20px_rgba(0,240,255,0.4)]">Stay Balanced|</span>
+            </h1>
+
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl font-normal">
+              The unified student operating system. Boost exam readiness with deep focus timers, automated syllabus countdowns, and peer advice — while keeping hydration, meals, and mental health in perfect harmony.
+            </p>
+
+            <!-- Pill Action Buttons (Matching reference "View My Work ↗" and "Download CV ↓") -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <button onclick="switchTab('study')" class="px-7 py-3.5 rounded-full bg-cyan-400 hover:bg-cyan-300 text-midnight font-bold text-xs sm:text-sm tracking-wide transition-all duration-300 transform hover:-translate-y-0.5 neon-pill flex items-center gap-2">
+                <span>Start Focus Session ↗</span>
+              </button>
+
+              <button onclick="switchTab('planner')" class="px-6 py-3.5 rounded-full glass-card hover:bg-surfaceHover text-white font-semibold text-xs sm:text-sm tracking-wide transition-all border border-cyan-500/30 hover:border-cyan-400 flex items-center gap-2">
+                <i data-lucide="calendar" class="w-4 h-4 text-neon-cyan"></i>
+                <span>View Exam Schedule</span>
+              </button>
+            </div>
+
+            <!-- Scroll Down Prompt (Matching reference) -->
+            <div class="pt-8 flex items-center gap-2.5 text-slate-500 text-xs">
+              <div class="w-4 h-7 rounded-full border border-slate-600 flex items-start justify-center p-1">
+                <span class="w-1 h-2 rounded-full bg-neon-cyan animate-bounce"></span>
+              </div>
+              <span class="uppercase tracking-widest text-[10px] font-semibold text-slate-400">Scroll to explore tools</span>
+            </div>
+
+          </div>
+
+          <!-- Right Column: Student / Tech Workspace Visual + Floating HUD (Matching Reference) -->
+          <div class="lg:col-span-5 relative flex flex-col items-center justify-center">
+            
+            <!-- Floating Stats Card (Exact replica of top-right card in reference!) -->
+            <div class="w-full glass-card rounded-2xl p-5 border border-cyan-500/30 shadow-2xl space-y-3.5 relative z-20 mb-4">
+              
+              <div class="flex items-center justify-between border-b border-cyan-500/15 pb-2.5">
+                <span class="text-xs font-bold text-white flex items-center gap-1.5">
+                  <i data-lucide="activity" class="w-4 h-4 text-neon-cyan"></i>
+                  <span>Live Student HUD</span>
+                </span>
+                <span class="text-[10px] font-mono text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded border border-cyan-500/20">Active</span>
+              </div>
+
+              <div class="space-y-2.5 text-xs">
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-400 flex items-center gap-2">
+                    <i data-lucide="flame" class="w-3.5 h-3.5 text-amber-400"></i> Current Streak
+                  </span>
+                  <span class="font-bold text-white font-mono" id="hud-streak">5 Days Strong 🔥</span>
+                </div>
+
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-400 flex items-center gap-2">
+                    <i data-lucide="timer" class="w-3.5 h-3.5 text-cyan-400"></i> Daily Study Target
+                  </span>
+                  <span class="font-bold text-neon-cyan font-mono" id="hud-study-time">2.5 / 4.0 Hours</span>
+                </div>
+
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-400 flex items-center gap-2">
+                    <i data-lucide="droplet" class="w-3.5 h-3.5 text-sky-400"></i> Water Intake
+                  </span>
+                  <span class="font-bold text-sky-400 font-mono" id="hud-water">1,250 ml (5/8)</span>
+                </div>
+
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-400 flex items-center gap-2">
+                    <i data-lucide="heart" class="w-3.5 h-3.5 text-emerald-400"></i> Balance Score
+                  </span>
+                  <span class="font-bold text-emerald-400 font-mono" id="hud-balance">88% (Optimal)</span>
+                </div>
+              </div>
+
+              <!-- Quick Mini Social / Hub Pills below Card (Matching Reference icons) -->
+              <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                <button onclick="switchTab('study')" class="hover:text-neon-cyan transition-colors" title="Study Timer"><i data-lucide="timer" class="w-4 h-4"></i></button>
+                <button onclick="switchTab('planner')" class="hover:text-neon-cyan transition-colors" title="Exam Calendar"><i data-lucide="calendar" class="w-4 h-4"></i></button>
+                <button onclick="switchTab('materials')" class="hover:text-neon-cyan transition-colors" title="Notes Hub"><i data-lucide="book-open" class="w-4 h-4"></i></button>
+                <button onclick="switchTab('wellness')" class="hover:text-neon-cyan transition-colors" title="Wellness"><i data-lucide="heart-pulse" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+
+            <!-- Clean Student Workspace Graphic with Cyan Glow -->
+            <div class="relative w-full rounded-2xl overflow-hidden glass-card border border-cyan-500/20 shadow-2xl h-52 group">
+              <img 
+                src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80" 
+                alt="Focused Study Workspace" 
+                class="w-full h-full object-cover filter contrast-110 saturate-120 group-hover:scale-105 transition-transform duration-500 opacity-75"
+              >
+              <div class="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/40 to-transparent"></div>
+              
+              <!-- Live Floating Next Exam Badge -->
+              <div class="absolute bottom-3 left-3 right-3 p-2.5 rounded-xl bg-midnight/90 backdrop-blur-md border border-cyan-500/40 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                  <div class="text-[11px] text-white font-bold truncate">Next: CS301 Algorithms</div>
+                </div>
+                <span class="text-[10px] font-mono font-bold text-amber-400" id="hud-exam-countdown">3d 14h Left</span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- SECTION 1: CORE WORKFLOW & ACTIVE METRICS (Mirrors "Skills & Technologies" in Reference) -->
+      <section class="space-y-4">
+        
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-500/20 text-neon-cyan text-[10px] font-bold uppercase tracking-widest mb-1">
+              ⚡ ACTIVE WORKFLOW
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold font-display text-white">Daily Focus & Balance Arsenal</h2>
+          </div>
+          
+          <button onclick="switchTab('study')" class="text-xs text-neon-cyan hover:underline font-semibold flex items-center gap-1">
+            <span>View Full Timer</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <!-- 6 Sleek Cards with glowing progress meters (Identical layout to reference image cards!) -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          
+          <!-- Card 1: Pomodoro Study Session -->
+          <div class="glass-card rounded-2xl p-4 flex flex-col justify-between space-y-3 transition-transform hover:-translate-y-1">
+            <div class="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-neon-cyan">
+              <i data-lucide="timer" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-white">Focus Timer</div>
+              <div class="text-[11px] text-slate-400 mt-0.5" id="mini-timer-text">25:00 Ready</div>
+            </div>
+            <div>
+              <div class="flex justify-between text-[10px] font-mono text-neon-cyan mb-1">
+                <span>Pomodoro</span>
+                <span>65%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-surfaceElevated overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-blue-500 to-neon-cyan w-[65%]"></div>
+              </div>
+            </div>
+            <button onclick="switchTab('study')" class="w-full py-1.5 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 text-neon-cyan text-[11px] font-bold border border-cyan-500/30">
+              Open Timer
+            </button>
+          </div>
+
+          <!-- Card 2: Upcoming Exam -->
+          <div class="glass-card rounded-2xl p-4 flex flex-col justify-between space-y-3 transition-transform hover:-translate-y-1">
+            <div class="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+              <i data-lucide="calendar" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-white">CS301 Exam</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">3 Days Left</div>
+            </div>
+            <div>
+              <div class="flex justify-between text-[10px] font-mono text-amber-400 mb-1">
+                <span>Syllabus</span>
+                <span>75%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-surfaceElevated overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-amber-500 to-orange-400 w-[75%]"></div>
+              </div>
+            </div>
+            <button onclick="switchTab('planner')" class="w-full py-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 text-[11px] font-bold border border-amber-500/30">
+              Schedule
+            </button>
+          </div>
+
+          <!-- Card 3: Tasks Done -->
+          <div class="glass-card rounded-2xl p-4 flex flex-col justify-between space-y-3 transition-transform hover:-translate-y-1">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+              <i data-lucide="check-square" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-white">To-Do Tasks</div>
+              <div class="text-[11px] text-slate-400 mt-0.5" id="mini-tasks-text">4 of 7 Done</div>
+            </div>
+            <div>
+              <div class="flex justify-between text-[10px] font-mono text-emerald-400 mb-1">
+                <span>Progress</span>
+                <span>57%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-surfaceElevated overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 w-[57%]"></div>
+              </div>
+            </div>
+            <button onclick="switchTab('planner')" class="w-full py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 text-[11px] font-bold border border-emerald-500/30">
+              Checklist
+            </button>
+          </div>
+
+          <!-- Card 4: Water Hydration -->
+          <div class="glass-card rounded-2xl p-4 flex flex-col justify-between space-y-3 transition-transform hover:-translate-y-1">
+            <div class="w-9 h-9 rounded-xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400">
+              <i data-lucide="droplet" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-white">Hydration</div>
+              <div class="text-[11px] text-slate-400 mt-0.5" id="mini-water-text">1,250 ml (5/8)</div>
+            </div>
+            <div>
+              <div class="flex justify-between text-[10px] font-mono text-sky-400 mb-1">
+                <span>Target</span>
+                <span>62%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-surfaceElevated overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-sky-500 to-cyan-400 w-[62%]"></div>
+              </div>
+            </div>
+            <button onclick="addWaterGlass()" class="w-full py-1.5 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 text-[11px] font-bold border border-sky-500/30">
+              +1 Glass
+            </button>
+          </div>
+
+          <!-- Card 5: Meals & Nutrition -->
+          <div class="glass-card rounded-2xl p-4 flex flex-col justify-between space-y-3 transition-transform hover:-translate-y-1">
+            <div class="w-9 h-9 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400">
+              <i data-lucide="utensils" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-white">Meals Status</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">2/3 Logged</div>
+            </div>
+            <div>
+              <div class="flex justify-between text-[10px] font-mono text-purple-400 mb-1">
+                <span>Meals</span>
+                <span>66%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-surfaceElevated overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-purple-500 to-pink-400 w-[66%]"></div>
+              </div>
+            </div>
+            <button onclick="switchTab('wellness')" class="w-full py-1.5 rounded-lg bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 text-[11px] font-bold border border-purple-500/30">
+              Log Meal
+            </button>
+          </div>
+
+          <!-- Card 6: Mood & Mindset -->
+          <div class="glass-card rounded-2xl p-4 flex flex-col justify-between space-y-3 transition-transform hover:-translate-y-1">
+            <div class="w-9 h-9 rounded-xl bg-pink-500/10 border border-pink-500/30 flex items-center justify-center text-pink-400">
+              <i data-lucide="smile" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-white">Mood State</div>
+              <div class="text-[11px] text-slate-400 mt-0.5" id="mini-mood-text">😊 Focused</div>
+            </div>
+            <div>
+              <div class="flex justify-between text-[10px] font-mono text-pink-400 mb-1">
+                <span>Balance</span>
+                <span>88%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-surfaceElevated overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-pink-500 to-rose-400 w-[88%]"></div>
+              </div>
+            </div>
+            <button onclick="switchTab('wellness')" class="w-full py-1.5 rounded-lg bg-pink-500/10 hover:bg-pink-500/20 text-pink-300 text-[11px] font-bold border border-pink-500/30">
+              Check-in
+            </button>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- SECTION 2: SPECIALIZED HUBS (Mirrors "Selected Projects" in Reference) -->
+      <section class="space-y-4">
+        
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-500/20 text-neon-cyan text-[10px] font-bold uppercase tracking-widest mb-1">
+              📚 STUDENT WORKSPACES
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold font-display text-white">Dedicated Tooling Hubs</h2>
+          </div>
+
+          <span class="text-xs text-slate-400">All data automatically saved locally</span>
+        </div>
+
+        <!-- 4 Grid Project-Style Cards (Matching "Selected Projects" in reference) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          
+          <!-- Hub 1: Exam Schedule -->
+          <div onclick="switchTab('planner')" class="glass-card rounded-2xl overflow-hidden flex flex-col group cursor-pointer transition-all duration-300 hover:-translate-y-1.5 border border-cyan-500/15">
+            <div class="relative h-36 overflow-hidden bg-gradient-to-br from-amber-950/40 to-surface">
+              <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80" alt="Exams" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60">
+              <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent"></div>
+              <div class="absolute top-3 left-3 px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 text-[10px] font-mono font-bold text-amber-300">
+                EXAM COUNTDOWN
+              </div>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-2">
+              <h3 class="text-sm font-bold text-white group-hover:text-neon-cyan transition-colors flex items-center justify-between">
+                <span>Exam Schedule & Planner</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-500 group-hover:text-neon-cyan"></i>
+              </h3>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Live countdown clocks, hall venues, and readiness checklists for all upcoming midterms & finals.
+              </p>
+              <div class="flex items-center gap-1.5 pt-2 text-[10px] text-cyan-400 font-mono">
+                <span>3 Exams Scheduled</span> • <span>75% Readiness</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hub 2: Notes & Study Material -->
+          <div onclick="switchTab('materials')" class="glass-card rounded-2xl overflow-hidden flex flex-col group cursor-pointer transition-all duration-300 hover:-translate-y-1.5 border border-cyan-500/15">
+            <div class="relative h-36 overflow-hidden bg-gradient-to-br from-blue-950/40 to-surface">
+              <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=80" alt="Notes" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60">
+              <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent"></div>
+              <div class="absolute top-3 left-3 px-2 py-0.5 rounded bg-cyan-500/20 border border-cyan-400/40 text-[10px] font-mono font-bold text-neon-cyan">
+                CHEAT SHEETS
+              </div>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-2">
+              <h3 class="text-sm font-bold text-white group-hover:text-neon-cyan transition-colors flex items-center justify-between">
+                <span>Notes & Formula Hub</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-500 group-hover:text-neon-cyan"></i>
+              </h3>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Searchable revision cheat sheets, formula digests, and one-click copyable exam notes.
+              </p>
+              <div class="flex items-center gap-1.5 pt-2 text-[10px] text-cyan-400 font-mono">
+                <span>Live Search</span> • <span>1-Click Copy</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hub 3: Senior Connect -->
+          <div onclick="switchTab('seniors')" class="glass-card rounded-2xl overflow-hidden flex flex-col group cursor-pointer transition-all duration-300 hover:-translate-y-1.5 border border-cyan-500/15">
+            <div class="relative h-36 overflow-hidden bg-gradient-to-br from-purple-950/40 to-surface">
+              <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80" alt="Seniors" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60">
+              <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent"></div>
+              <div class="absolute top-3 left-3 px-2 py-0.5 rounded bg-purple-500/20 border border-purple-400/40 text-[10px] font-mono font-bold text-purple-300">
+                PEER MENTORSHIP
+              </div>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-2">
+              <h3 class="text-sm font-bold text-white group-hover:text-neon-cyan transition-colors flex items-center justify-between">
+                <span>Senior Connect Advice</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-500 group-hover:text-neon-cyan"></i>
+              </h3>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Direct Q&A with 9.4 GPA alumni mentors on exam anxiety, paper patterns, and revision tactics.
+              </p>
+              <div class="flex items-center gap-1.5 pt-2 text-[10px] text-purple-400 font-mono">
+                <span>3 Verified Mentors</span> • <span>Instant Q&A</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hub 4: Balance & Wellness -->
+          <div onclick="switchTab('wellness')" class="glass-card rounded-2xl overflow-hidden flex flex-col group cursor-pointer transition-all duration-300 hover:-translate-y-1.5 border border-cyan-500/15">
+            <div class="relative h-36 overflow-hidden bg-gradient-to-br from-emerald-950/40 to-surface">
+              <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=600&q=80" alt="Wellness" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60">
+              <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent"></div>
+              <div class="absolute top-3 left-3 px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40 text-[10px] font-mono font-bold text-emerald-300">
+                WELLNESS TRACK
+              </div>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-2">
+              <h3 class="text-sm font-bold text-white group-hover:text-neon-cyan transition-colors flex items-center justify-between">
+                <span>Balance & Health Journal</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-500 group-hover:text-neon-cyan"></i>
+              </h3>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                8-glass hydration tracker, meal logging checklist, and mood check-in to prevent burnout.
+              </p>
+              <div class="flex items-center gap-1.5 pt-2 text-[10px] text-emerald-400 font-mono">
+                <span>Hydration + Meals</span> • <span>Weekly Chart</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+
+
+    <!-- ======================================================== -->
+    <!-- TAB 2: STUDY TIMER & FOCUS ENVIRONMENT -->
+    <!-- ======================================================== -->
+    <div id="view-study" class="tab-view hidden space-y-8">
+      
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-neon-cyan font-bold">Deep Concentration</span>
+          <h2 class="text-3xl font-extrabold font-display text-white">Study Timer & Soundscapes</h2>
+        </div>
+        <button onclick="openFocusMode()" class="px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-midnight font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-cyan-500/25">
+          <i data-lucide="maximize" class="w-4 h-4"></i> Fullscreen Zen Mode
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Main Circular Timer Card -->
+        <div class="lg:col-span-7 glass-card rounded-3xl p-8 space-y-6 text-center">
+          
+          <!-- Mode Selector Pills -->
+          <div class="inline-flex p-1.5 bg-surfaceElevated rounded-2xl text-xs font-semibold text-slate-400 border border-slate-800 max-w-full overflow-x-auto">
+            <button onclick="setTimerMode('pomodoro', 25, 5)" id="mode-pomodoro" class="timer-mode-btn px-4 py-2 rounded-xl bg-cyan-400 text-midnight shadow-md font-bold">
+              🍅 Pomodoro (25m / 5m)
+            </button>
+            <button onclick="setTimerMode('deep', 50, 10)" id="mode-deep" class="timer-mode-btn px-4 py-2 rounded-xl hover:text-white">
+              ⚡ Deep Focus (50m / 10m)
+            </button>
+            <button onclick="setTimerMode('quick', 15, 3)" id="mode-quick" class="timer-mode-btn px-4 py-2 rounded-xl hover:text-white">
+              ⚡ Sprint (15m / 3m)
+            </button>
+            <button onclick="setTimerMode('custom', 30, 5)" id="mode-custom" class="timer-mode-btn px-4 py-2 rounded-xl hover:text-white">
+              ⚙️ Custom
+            </button>
+          </div>
+
+          <!-- Radial Progress & Big Timer Display -->
+          <div class="relative w-64 h-64 mx-auto flex items-center justify-center my-4">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="42" stroke="#162548" stroke-width="6" fill="transparent"/>
+              <circle id="timer-svg-circle" cx="50" cy="50" r="42" stroke="#00f0ff" stroke-width="6" stroke-linecap="round" fill="transparent" stroke-dasharray="264" stroke-dashoffset="0" class="transition-all duration-1000"/>
+            </svg>
+
+            <div class="absolute flex flex-col items-center">
+              <span id="main-timer-time" class="text-5xl font-extrabold font-display text-white tracking-tight">25:00</span>
+              <span id="main-timer-label" class="text-xs uppercase tracking-widest text-neon-cyan font-bold mt-1">Focus Period</span>
+              <span id="main-timer-cycles" class="text-[11px] text-slate-400 mt-0.5">Session 1 of 4</span>
+            </div>
+          </div>
+
+          <!-- Controls Button Group -->
+          <div class="flex items-center justify-center gap-3">
+            <button onclick="toggleTimer()" id="main-timer-play-btn" class="px-8 py-3.5 rounded-full bg-cyan-400 hover:bg-cyan-300 text-midnight font-bold text-sm shadow-lg shadow-cyan-500/25 flex items-center gap-2 transition-all transform hover:-translate-y-0.5">
+              <i data-lucide="play" class="w-4 h-4"></i>
+              <span id="main-timer-btn-text">Start Focus</span>
+            </button>
+
+            <button onclick="resetTimer()" class="p-3.5 rounded-full glass-card hover:bg-surfaceHover text-slate-300" title="Reset Session">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            </button>
+
+            <button onclick="skipTimerInterval()" class="p-3.5 rounded-full glass-card hover:bg-surfaceHover text-slate-300" title="Skip to Break/Next">
+              <i data-lucide="skip-forward" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Subject Tagging -->
+          <div class="max-w-xs mx-auto pt-4 border-t border-slate-800 flex items-center gap-2 justify-center">
+            <span class="text-xs text-slate-400">Subject:</span>
+            <select id="timer-subject-select" class="text-xs font-semibold bg-surfaceElevated border border-slate-700 rounded-lg px-2.5 py-1 text-white focus:outline-none focus:border-cyan-400">
+              <option value="Algorithms">CS301: Data Structures</option>
+              <option value="Calculus">MAT202: Advanced Calculus</option>
+              <option value="Physics">PHY101: Mechanics & Heat</option>
+              <option value="General">General Practice</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- Break Reminders & Soundscapes Column -->
+        <div class="lg:col-span-5 space-y-6">
+          
+          <!-- Soundscape Generator -->
+          <div class="glass-card rounded-3xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <i data-lucide="headphones" class="w-5 h-5 text-neon-cyan"></i>
+                <h3 class="font-bold text-white text-base">Synthesized Soundscapes</h3>
+              </div>
+              <span id="sound-status-tag" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-surfaceElevated text-slate-400 border border-slate-700">Off</span>
+            </div>
+            <p class="text-xs text-slate-400">Pure Web Audio ambient masking to block dorm and library noise with zero network overhead.</p>
+
+            <div class="grid grid-cols-3 gap-2.5 text-xs">
+              <button onclick="toggleAmbientSound('rain')" id="btn-sound-rain" class="sound-btn p-3 rounded-xl glass-card hover:border-cyan-400 text-slate-200 font-semibold flex flex-col items-center gap-1.5 transition-all">
+                <i data-lucide="cloud-rain" class="w-4 h-4 text-sky-400"></i>
+                <span>Gentle Rain</span>
+              </button>
+              <button onclick="toggleAmbientSound('white')" id="btn-sound-white" class="sound-btn p-3 rounded-xl glass-card hover:border-cyan-400 text-slate-200 font-semibold flex flex-col items-center gap-1.5 transition-all">
+                <i data-lucide="wind" class="w-4 h-4 text-slate-300"></i>
+                <span>White Noise</span>
+              </button>
+              <button onclick="toggleAmbientSound('lofi')" id="btn-sound-lofi" class="sound-btn p-3 rounded-xl glass-card hover:border-cyan-400 text-slate-200 font-semibold flex flex-col items-center gap-1.5 transition-all">
+                <i data-lucide="radio" class="w-4 h-4 text-purple-400"></i>
+                <span>Deep Drone</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Break Rules Card -->
+          <div class="glass-card rounded-3xl p-6 space-y-3.5">
+            <div class="flex items-center gap-2">
+              <i data-lucide="coffee" class="w-5 h-5 text-amber-400"></i>
+              <h3 class="font-bold text-white text-base">Break & Health Prompts</h3>
+            </div>
+
+            <div class="space-y-2.5 text-xs">
+              <label class="flex items-center justify-between p-3 rounded-xl bg-surfaceElevated border border-slate-800">
+                <span class="text-slate-300 flex items-center gap-2">
+                  <i data-lucide="bell" class="w-4 h-4 text-neon-cyan"></i> Audio Chime at Interval End
+                </span>
+                <input type="checkbox" id="setting-sound" checked class="rounded text-cyan-400 h-4 w-4">
+              </label>
+
+              <label class="flex items-center justify-between p-3 rounded-xl bg-surfaceElevated border border-slate-800">
+                <span class="text-slate-300 flex items-center gap-2">
+                  <i data-lucide="eye" class="w-4 h-4 text-emerald-400"></i> 20-20-20 Eye Strain Break
+                </span>
+                <input type="checkbox" id="setting-eye-relief" checked class="rounded text-cyan-400 h-4 w-4">
+              </label>
+
+              <label class="flex items-center justify-between p-3 rounded-xl bg-surfaceElevated border border-slate-800">
+                <span class="text-slate-300 flex items-center gap-2">
+                  <i data-lucide="droplet" class="w-4 h-4 text-sky-400"></i> Water Sip Prompt Every Break
+                </span>
+                <input type="checkbox" id="setting-water-break" checked class="rounded text-cyan-400 h-4 w-4">
+              </label>
+            </div>
+
+            <div class="pt-2">
+              <div class="text-xs font-semibold text-slate-300 mb-1">Custom Minutes</div>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <div>
+                  <span class="text-[11px] text-slate-400">Focus Mins</span>
+                  <input type="number" id="custom-focus-mins" value="25" min="5" max="120" class="w-full mt-1 p-2 rounded-lg bg-surfaceElevated border border-slate-700 text-white font-bold">
+                </div>
+                <div>
+                  <span class="text-[11px] text-slate-400">Break Mins</span>
+                  <input type="number" id="custom-break-mins" value="5" min="1" max="45" class="w-full mt-1 p-2 rounded-lg bg-surfaceElevated border border-slate-700 text-white font-bold">
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ======================================================== -->
+    <!-- TAB 3: EXAM SCHEDULE & TO-DO PLANNER -->
+    <!-- ======================================================== -->
+    <div id="view-planner" class="tab-view hidden space-y-8">
+      
+      <!-- Exam Schedule Section -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-amber-400 font-bold">Deadlines & Halls</span>
+            <h2 class="text-3xl font-extrabold font-display text-white">Upcoming Examination Schedule</h2>
+          </div>
+          <button onclick="openExamModal()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-midnight text-xs font-bold flex items-center gap-1.5 shadow-md">
+            <i data-lucide="plus" class="w-4 h-4"></i> Add Exam
+          </button>
+        </div>
+
+        <div id="exam-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Actionable To-Do Section -->
+      <div class="pt-8 border-t border-slate-800/80 space-y-4">
+        
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-emerald-400 font-bold">Priority Execution</span>
+            <h2 class="text-3xl font-extrabold font-display text-white">Actionable Study To-Dos</h2>
+          </div>
+
+          <div class="flex items-center gap-1 bg-surfaceElevated p-1 rounded-xl text-xs font-medium text-slate-400 border border-slate-800">
+            <button onclick="filterTasks('all')" class="task-filter px-3 py-1 rounded-lg bg-cyan-400 text-midnight font-bold">All</button>
+            <button onclick="filterTasks('active')" class="task-filter px-3 py-1 rounded-lg hover:text-white">Active</button>
+            <button onclick="filterTasks('completed')" class="task-filter px-3 py-1 rounded-lg hover:text-white">Completed</button>
+          </div>
+        </div>
+
+        <!-- Add Task Input Bar -->
+        <div class="glass-card p-2.5 rounded-2xl flex items-center gap-2 border border-cyan-500/20">
+          <input type="text" id="new-task-input" placeholder="e.g., Solve 5 Graph Traversal problems on LeetCode..." class="flex-1 bg-transparent text-xs sm:text-sm px-3 py-2 text-white placeholder-slate-500 focus:outline-none">
+          
+          <select id="new-task-subject" class="text-xs bg-surfaceElevated border border-slate-700 rounded-xl px-2.5 py-2 text-slate-300 font-medium">
+            <option value="Algorithms">Algorithms</option>
+            <option value="Calculus">Calculus</option>
+            <option value="Physics">Physics</option>
+            <option value="General">General</option>
+          </select>
+
+          <select id="new-task-priority" class="text-xs bg-surfaceElevated border border-slate-700 rounded-xl px-2.5 py-2 text-slate-300 font-medium">
+            <option value="high">🔴 High</option>
+            <option value="medium">🟡 Med</option>
+            <option value="low">🟢 Low</option>
+          </select>
+
+          <button onclick="addNewTask()" class="px-5 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-midnight font-bold text-xs flex items-center gap-1 shadow-md">
+            <i data-lucide="plus" class="w-4 h-4"></i> Add
+          </button>
+        </div>
+
+        <div id="full-todo-list" class="space-y-2.5">
+          <!-- Rendered dynamically -->
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ======================================================== -->
+    <!-- TAB 4: NOTES & STUDY-MATERIAL HUB -->
+    <!-- ======================================================== -->
+    <div id="view-materials" class="tab-view hidden space-y-6">
+      
+      <div class="flex items-center justify-between flex-wrap gap-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-neon-cyan font-bold">Fast Revision</span>
+          <h2 class="text-3xl font-extrabold font-display text-white">Notes & Cheat Sheet Hub</h2>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="notes-search-input" onkeyup="searchNotes()" placeholder="Search notes..." class="pl-9 pr-3 py-1.5 text-xs rounded-xl bg-surfaceElevated border border-slate-700 text-white focus:outline-none focus:border-cyan-400 w-44 sm:w-60">
+          </div>
+
+          <button onclick="openNoteModal()" class="px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-midnight text-xs font-bold flex items-center gap-1 shadow-md">
+            <i data-lucide="plus" class="w-4 h-4"></i> New Note
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 text-xs">
+        <button onclick="filterNotesBySubject('all')" class="note-filter px-3.5 py-1.5 rounded-full bg-cyan-400 text-midnight font-bold">All Notes (3)</button>
+        <button onclick="filterNotesBySubject('Algorithms')" class="note-filter px-3.5 py-1.5 rounded-full glass-card hover:bg-surfaceHover text-slate-300">Algorithms</button>
+        <button onclick="filterNotesBySubject('Calculus')" class="note-filter px-3.5 py-1.5 rounded-full glass-card hover:bg-surfaceHover text-slate-300">Calculus</button>
+        <button onclick="filterNotesBySubject('Physics')" class="note-filter px-3.5 py-1.5 rounded-full glass-card hover:bg-surfaceHover text-slate-300">Physics</button>
+      </div>
+
+      <div id="notes-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Rendered dynamically -->
+      </div>
+
+    </div>
+
+
+    <!-- ======================================================== -->
+    <!-- TAB 5: STUDENT BALANCE & WELLNESS -->
+    <!-- ======================================================== -->
+    <div id="view-wellness" class="tab-view hidden space-y-8">
+      
+      <div>
+        <span class="text-xs font-mono uppercase tracking-widest text-emerald-400 font-bold">Mind & Body Equilibrium</span>
+        <h2 class="text-3xl font-extrabold font-display text-white">Daily Wellness & Balance Tracker</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- 1. Water Tracker -->
+        <div class="glass-card rounded-3xl p-6 space-y-4 border border-sky-500/20">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-9 h-9 rounded-xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400">
+                <i data-lucide="droplet" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-white text-sm">Water & Hydration</h3>
+                <p class="text-[11px] text-slate-400">Target: 2,000 ml</p>
+              </div>
+            </div>
+            <span class="text-xs font-mono font-bold text-sky-400" id="wellness-water-status">1,250 ml</span>
+          </div>
+
+          <div class="bg-surfaceElevated p-4 rounded-2xl border border-slate-800 text-center space-y-3">
+            <div class="text-2xl font-bold font-display text-white" id="wellness-glass-count">5 of 8 Glasses</div>
+            
+            <div class="grid grid-cols-4 gap-2.5 max-w-[200px] mx-auto" id="wellness-glasses-interactive">
+              <!-- Rendered via JS -->
+            </div>
+            <p class="text-[10px] text-sky-300">Tap a glass to toggle. Prevents afternoon mental exhaustion.</p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="addWaterGlass()" class="flex-1 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-midnight text-xs font-bold flex items-center justify-center gap-1">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> Drink Glass (+250ml)
+            </button>
+            <button onclick="resetWater()" class="px-3 py-2 rounded-xl glass-card text-slate-400 hover:text-white text-xs">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Meal Tracker -->
+        <div class="glass-card rounded-3xl p-6 space-y-4 border border-purple-500/20">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-9 h-9 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400">
+                <i data-lucide="utensils" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-white text-sm">Meal Tracker</h3>
+                <p class="text-[11px] text-slate-400">Fuel for memory retention</p>
+              </div>
+            </div>
+            <span class="text-xs font-mono font-bold text-purple-400" id="meals-completed-tag">2/3 Logged</span>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="p-3 rounded-xl bg-surfaceElevated border border-slate-800 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <input type="checkbox" id="meal-breakfast" checked onchange="updateMealsState()" class="h-4 w-4 rounded text-purple-500">
+                <div>
+                  <div class="text-xs font-bold text-white">Breakfast</div>
+                  <div class="text-[10px] text-slate-400">Oats, Banana & Green Tea</div>
+                </div>
+              </div>
+              <span class="text-[10px] font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">Healthy</span>
+            </div>
+
+            <div class="p-3 rounded-xl bg-surfaceElevated border border-slate-800 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <input type="checkbox" id="meal-lunch" checked onchange="updateMealsState()" class="h-4 w-4 rounded text-purple-500">
+                <div>
+                  <div class="text-xs font-bold text-white">Lunch</div>
+                  <div class="text-[10px] text-slate-400">Rice, Dal & Steamed Veggies</div>
+                </div>
+              </div>
+              <span class="text-[10px] font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">Wholesome</span>
+            </div>
+
+            <div class="p-3 rounded-xl bg-surfaceElevated border border-slate-800 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <input type="checkbox" id="meal-dinner" onchange="updateMealsState()" class="h-4 w-4 rounded text-purple-500">
+                <div>
+                  <div class="text-xs font-bold text-white">Dinner</div>
+                  <div class="text-[10px] text-amber-400">Planned: Light meal at 8 PM</div>
+                </div>
+              </div>
+              <span class="text-[10px] font-semibold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">Pending</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Mood Check-in -->
+        <div class="glass-card rounded-3xl p-6 space-y-4 border border-pink-500/20">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-9 h-9 rounded-xl bg-pink-500/10 border border-pink-500/30 flex items-center justify-center text-pink-400">
+                <i data-lucide="smile" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-white text-sm">Mood Check-in</h3>
+                <p class="text-[11px] text-slate-400">Daily emotional status</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-5 gap-1.5 text-center">
+            <button onclick="setMood('🤩', 'Energized')" class="mood-btn p-2 rounded-xl glass-card hover:border-pink-400 text-xl transition-all">🤩</button>
+            <button onclick="setMood('😊', 'Focused')" class="mood-btn p-2 rounded-xl bg-pink-500/20 border border-pink-400 text-xl transition-all scale-105">😊</button>
+            <button onclick="setMood('😐', 'Neutral')" class="mood-btn p-2 rounded-xl glass-card hover:border-pink-400 text-xl transition-all">😐</button>
+            <button onclick="setMood('😰', 'Stressed')" class="mood-btn p-2 rounded-xl glass-card hover:border-pink-400 text-xl transition-all">😰</button>
+            <button onclick="setMood('😴', 'Exhausted')" class="mood-btn p-2 rounded-xl glass-card hover:border-pink-400 text-xl transition-all">😴</button>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="mood-note-input" class="text-[11px] font-semibold text-slate-400">Reflection note:</label>
+            <textarea id="mood-note-input" rows="2" placeholder="e.g., Felt great after finishing the calculus practice..." class="w-full text-xs p-2.5 rounded-xl bg-surfaceElevated border border-slate-700 text-white focus:outline-none focus:border-cyan-400 resize-none"></textarea>
+          </div>
+
+          <button onclick="saveMoodCheckin()" class="w-full py-2 rounded-xl bg-pink-500 hover:bg-pink-400 text-midnight font-bold text-xs shadow-md">
+            Save Mood Log
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Weekly Summary Chart -->
+      <div class="glass-card rounded-3xl p-6 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h3 class="font-bold text-white text-base">Weekly Study & Wellness Correlation</h3>
+            <p class="text-xs text-slate-400">Days with consistent hydration and nutrition yield significantly higher focus intervals.</p>
+          </div>
+          <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-cyan-500/10 text-neon-cyan border border-cyan-500/20">
+            Total Logged: 18.5 Hours
+          </span>
+        </div>
+
+        <div class="h-56 w-full pt-4">
+          <canvas id="weeklySummaryChart" class="w-full h-full"></canvas>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- ======================================================== -->
+    <!-- TAB 6: SENIOR CONNECT & MENTORSHIP -->
+    <!-- ======================================================== -->
+    <div id="view-seniors" class="tab-view hidden space-y-8">
+      
+      <div class="flex items-center justify-between flex-wrap gap-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-purple-400 font-bold">Alumni Insights</span>
+          <h2 class="text-3xl font-extrabold font-display text-white">Senior Connect & Advice</h2>
+        </div>
+
+        <button onclick="openAskSeniorModal()" class="px-4 py-2 rounded-xl bg-purple-500 hover:bg-purple-400 text-midnight text-xs font-bold flex items-center gap-1.5 shadow-md">
+          <i data-lucide="help-circle" class="w-4 h-4"></i> Ask a Senior
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        
+        <div class="glass-card rounded-2xl p-5 space-y-3 border-l-4 border-l-cyan-400">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-cyan-500/20 text-neon-cyan font-bold flex items-center justify-center text-sm border border-cyan-400/40">
+              AS
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-white">Arjun Sharma</h4>
+              <p class="text-[11px] text-slate-400">CS ('24) • 9.4 GPA • A in Algorithms</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            "Never cram new topics 6 hours before an exam. Review cheat sheets, eat light carbs, and get at least 7 hours of sleep!"
+          </p>
+          <div class="pt-2 flex items-center justify-between text-[11px]">
+            <span class="text-emerald-400 font-semibold flex items-center gap-1">● Active Now</span>
+            <button onclick="openAskSeniorModal('Arjun Sharma')" class="text-neon-cyan hover:underline font-bold">Ask Arjun &rarr;</button>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 space-y-3 border-l-4 border-l-purple-400">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-purple-500/20 text-purple-300 font-bold flex items-center justify-center text-sm border border-purple-400/40">
+              AV
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-white">Ananya Verma</h4>
+              <p class="text-[11px] text-slate-400">Math ('25) • Dean's Honors List</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            "Calculus is about geometry, not memorization. Check out my 2-page integration cheat sheet in the Notes Hub."
+          </p>
+          <div class="pt-2 flex items-center justify-between text-[11px]">
+            <span class="text-slate-400">Replies in ~2h</span>
+            <button onclick="openAskSeniorModal('Ananya Verma')" class="text-purple-300 hover:underline font-bold">Ask Ananya &rarr;</button>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 space-y-3 border-l-4 border-l-emerald-400">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-300 font-bold flex items-center justify-center text-sm border border-emerald-400/40">
+              RK
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-white">Rohan Kulkarni</h4>
+              <p class="text-[11px] text-slate-400">Mech Eng ('24) • Gold Medalist</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            "Don't skip breakfast on exam morning. Your brain runs purely on glucose. Happy to review physics numericals!"
+          </p>
+          <div class="pt-2 flex items-center justify-between text-[11px]">
+            <span class="text-emerald-400 font-semibold flex items-center gap-1">● Active Now</span>
+            <button onclick="openAskSeniorModal('Rohan Kulkarni')" class="text-emerald-300 hover:underline font-bold">Ask Rohan &rarr;</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="glass-card rounded-3xl p-6 space-y-4">
+        <h3 class="font-bold text-white text-base flex items-center gap-2">
+          <i data-lucide="help-circle" class="w-4 h-4 text-neon-cyan"></i> Recently Answered Questions
+        </h3>
+
+        <div id="senior-qa-list" class="space-y-3">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+
+  <!-- ======================================================== -->
+  <!-- MODAL: ZEN FOCUS MODE (FULLSCREEN DISTRACTION-FREE) -->
+  <!-- ======================================================== -->
+  <div id="modal-focus-zen" class="fixed inset-0 z-50 bg-midnight text-white flex flex-col justify-between p-8 hidden">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-neon-cyan animate-ping"></span>
+        <span class="font-display font-bold text-sm tracking-wider uppercase text-neon-cyan">Zen Concentration Environment</span>
+      </div>
+      <button onclick="closeFocusMode()" class="px-4 py-2 rounded-xl glass-card text-xs font-semibold text-white hover:text-neon-cyan flex items-center gap-1.5">
+        <i data-lucide="x" class="w-4 h-4"></i> Exit Focus
+      </button>
+    </div>
+
+    <div class="text-center space-y-4 my-auto">
+      <div class="text-xs text-slate-400 uppercase tracking-widest font-mono">Deep Interval</div>
+      <div id="zen-clock-display" class="text-8xl sm:text-9xl font-extrabold font-display tracking-tight text-white drop-shadow-[0_0_30px_rgba(0,240,255,0.4)]">
+        25:00
+      </div>
+      <div class="text-base text-cyan-300 font-medium" id="zen-subject-label">
+        CS301: Data Structures & Algorithms
+      </div>
+
+      <div class="pt-6 flex justify-center gap-4">
+        <button onclick="toggleTimer()" id="zen-play-btn" class="px-8 py-3.5 rounded-full bg-cyan-400 hover:bg-cyan-300 text-midnight font-bold text-sm shadow-lg shadow-cyan-500/30 flex items-center gap-2">
+          <i data-lucide="pause" class="w-4 h-4"></i> Pause
+        </button>
+        <button onclick="skipTimerInterval()" class="px-6 py-3.5 rounded-full glass-card hover:bg-surfaceHover text-white text-sm flex items-center gap-2">
+          <i data-lucide="coffee" class="w-4 h-4"></i> Break
+        </button>
+      </div>
+    </div>
+
+    <div class="text-center text-xs text-slate-500">
+      Tip: Inhale 4s, hold 4s, exhale 4s. Eliminate notifications and focus on one problem at a time.
+    </div>
+  </div>
+
+
+  <!-- ======================================================== -->
+  <!-- MODAL: ADD EXAM -->
+  <!-- ======================================================== -->
+  <div id="modal-add-exam" class="fixed inset-0 z-50 bg-midnight/80 backdrop-blur-md flex items-center justify-center p-4 hidden">
+    <div class="glass-card rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl border border-cyan-500/30">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="font-bold text-white text-base">Add Upcoming Exam</h3>
+        <button onclick="closeExamModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <form id="form-add-exam" onsubmit="saveNewExam(event)" class="space-y-3 text-xs">
+        <div>
+          <label for="exam-input-title" class="block font-semibold text-slate-300 mb-1">Subject & Course Code</label>
+          <input type="text" id="exam-input-title" required placeholder="e.g. PHY101: Engineering Physics" class="w-full p-2.5 rounded-xl bg-surfaceElevated border border-slate-700 text-white focus:outline-none focus:border-cyan-400">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="exam-input-date" class="block font-semibold text-slate-300 mb-1">Exam Date</label>
+            <input type="date" id="exam-input-date" required class="w-full p-2.5 rounded-xl bg-surfaceElevated border border-slate-700 text-white focus:outline-none focus:border-cyan-400">
+          </div>
+          <div>
+            <label for="exam-input-time" class="block font-semibold text-slate-300 mb-1">Start Time</label>
+            <input type="time" id="exam-input-time" required value="09:30" class="w-full p-2.5 rounded-xl bg-surfaceElevated border border-slate-700 text-white focus:outline-none focus:border-cyan-400">
+          </div>
+        </div>
+
+        <div>
+          <label for="exam-input-venue" class="block font-semibold text-slate-300 mb-1">Venue / Room</label>
+          <input type="text" id="exam-input-venue" required placeholder="e.g. Hall 4B, Science Block" class="w-full p-2.5 rounded-xl bg-surfaceElevated border border-slate-700 text-white focus:outline-none focus:border-cyan-400">
+        </div>
+
+        <div>
+          <label for="exam-input-syllabus" class="block font-semibold text-slate-300 mb-1">Current Readiness (%)</label>
+          <input type="number" id="exam-input-syllabus" min="0" max="100" value="50" class="w-full p-2.5 rounded-xl bg-surfaceElevated border border-slate-700 text-white focus:outline-none focus:border-cyan-400">
+        </div>
+
+        <div class="pt-3 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeExamModal()" class="px-4 py-2 rounded-xl glass-card text-slate-300">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-midnight font-bold">Save Exam</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ======================================================== -->
+  <!-- MODAL: ADD NOTE -->
+  <!-- ======================================================== -->
+  <div id="modal-add-note" class="fixed inset-0 z-50 bg-midnight/80 backdrop-blur-md flex items-center justify-center p-4 hidden">
+    <div class="glass-card rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl border border-cyan-500/30">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="font-bold text-white text-base">Create Note / Cheat Sheet</h3>
+        <button onclick="closeNoteModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <form id="form-add-note" onsubmit="saveNewNote(event)" class="space-y-3 text-xs">
+        <div>
+          <label for="note-input-title" class="block font-semibold text-slate-300 mb-1">Title</label>
+          <input type="text" id="note-input-title" required placeholder="e.g. Dijkstra vs A* Algorithm Comparison" class="w-full p-2.5 rounded-xl bg-surfaceElevated border border-slate-700 text-white focus:outline-none focus:border-cyan-400">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="note-input-subject" class="block font-semibold text-slate-300 mb-1">Subject</label>
+            <select id="note-input-subject" class="w-full p-2.5 rounded-xl bg-surfaceElevated border border-slate-700 text-white">
+              <option value="Algorithms">Algorithms</option>
+              <option value="Calculus">Calculus</option>
+              <option value="Physics">Physics</option>
+              <option value="General">General</option>
+            </select>
+          </div>
+          <div>
+            <label for="note-input-tag" class="block font-semibold text-slate-300 mb-1">Material Type</label>
+            <select id="note-input-tag" class="w-full p-2.5 rounded-xl bg-surfaceElevated border border-slate-700 text-white">
+              <option value="Cheat Sheet">Cheat Sheet</option>
+              <option value="Formula Guide">Formula Guide</option>
+              <option value="Summary">Summary</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="note-input-content" class="block font-semibold text-slate-300 mb-1">Key Takeaways & Formulas</label>
+          <textarea id="note-input-content" rows="4" required placeholder="Write bullet points, formulas, or key reminders..." class="w-full p-2.5 rounded-xl bg-surfaceElevated border border-slate-700 text-white focus:outline-none focus:border-cyan-400 resize-none"></textarea>
+        </div>
+
+        <div class="pt-3 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeNoteModal()" class="px-4 py-2 rounded-xl glass-card text-slate-300">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-midnight font-bold">Save Note</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ======================================================== -->
+  <!-- MODAL: ASK A SENIOR -->
+  <!-- ======================================================== -->
+  <div id="modal-ask-senior" class="fixed inset-0 z-50 bg-midnight/80 backdrop-blur-md flex items-center justify-center p-4 hidden">
+    <div class="glass-card rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl border border-cyan-500/30">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="font-bold text-white text-base">Ask Senior Mentors</h3>
+        <button onclick="closeAskSeniorModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <form id="form-ask-senior" onsubmit="submitSeniorQuestion(event)" class="space-y-3 text-xs">
+        <div>
+          <label for="senior-target-name" class="block font-semibold text-slate-300 mb-1">Direct to Senior</label>
+          <select id="senior-target-name" class="w-full p-2.5 rounded-xl bg-surfaceElevated border border-slate-700 text-white">
+            <option value="Any Available Senior">Any Available Senior (Fastest response)</option>
+            <option value="Arjun Sharma">Arjun Sharma (Computer Science, 9.4 GPA)</option>
+            <option value="Ananya Verma">Ananya Verma (Mathematics, Dean's List)</option>
+            <option value="Rohan Kulkarni">Rohan Kulkarni (Engineering Gold Medalist)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="senior-q-topic" class="block font-semibold text-slate-300 mb-1">Topic / Exam</label>
+          <input type="text" id="senior-q-topic" required placeholder="e.g. How to prepare for Algorithms finals in 3 days?" class="w-full p-2.5 rounded-xl bg-surfaceElevated border border-slate-700 text-white focus:outline-none focus:border-cyan-400">
+        </div>
+
+        <div>
+          <label for="senior-q-details" class="block font-semibold text-slate-300 mb-1">Your Question / Concern</label>
+          <textarea id="senior-q-details" rows="3" required placeholder="Explain where you are feeling stuck or anxious..." class="w-full p-2.5 rounded-xl bg-surfaceElevated border border-slate-700 text-white focus:outline-none focus:border-cyan-400 resize-none"></textarea>
+        </div>
+
+        <div class="pt-3 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeAskSeniorModal()" class="px-4 py-2 rounded-xl glass-card text-slate-300">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-purple-500 hover:bg-purple-400 text-midnight font-bold">Post Question</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ======================================================== -->
+  <!-- JAVASCRIPT STATE ENGINE & LOCALSTORAGE PERSISTENCE -->
+  <!-- ======================================================== -->
+  <script>
+    const DEFAULT_DATA = {
+      streak: 5,
+      studyMinutesToday: 150, // 2.5h
+      dailyTargetHours: 4.0,
+      waterGlasses: 5, // 1250 ml
+      meals: { breakfast: true, lunch: true, dinner: false },
+      currentMood: { emoji: '😊', label: 'Focused', note: 'Feeling solid after the morning review session.' },
+      exams: [
+        {
+          id: 'ex-1',
+          title: 'CS301: Data Structures & Algorithms',
+          date: new Date(Date.now() + 3.6 * 86400000).toISOString(),
+          venue: 'Hall B, Main Campus',
+          time: '09:30 AM',
+          syllabus: 75
+        },
+        {
+          id: 'ex-2',
+          title: 'MAT202: Advanced Calculus',
+          date: new Date(Date.now() + 7.2 * 86400000).toISOString(),
+          venue: 'Room 204, Math Wing',
+          time: '02:00 PM',
+          syllabus: 60
+        },
+        {
+          id: 'ex-3',
+          title: 'PHY101: Engineering Mechanics',
+          date: new Date(Date.now() + 11.5 * 86400000).toISOString(),
+          venue: 'Auditorium 1',
+          time: '10:00 AM',
+          syllabus: 40
+        }
+      ],
+      tasks: [
+        { id: 't-1', text: 'Solve 4 Dynamic Programming problems on LeetCode', subject: 'Algorithms', priority: 'high', completed: true },
+        { id: 't-2', text: 'Review Chapter 4: Triple Integrals in spherical coordinates', subject: 'Calculus', priority: 'high', completed: true },
+        { id: 't-3', text: 'Drink 2 glasses of water before afternoon study block', subject: 'General', priority: 'medium', completed: true },
+        { id: 't-4', text: 'Write 1-page summary on Graph Traversal (BFS vs DFS)', subject: 'Algorithms', priority: 'high', completed: true },
+        { id: 't-5', text: 'Solve 2024 Past Paper Section B', subject: 'Physics', priority: 'medium', completed: false },
+        { id: 't-6', text: 'Review Senior Ananya\'s Calculus cheat sheet', subject: 'Calculus', priority: 'low', completed: false },
+        { id: 't-7', text: '30-minute evening outdoor walk for cognitive recovery', subject: 'General', priority: 'low', completed: false }
+      ],
+      notes: [
+        {
+          id: 'n-1',
+          title: 'Graph Traversal Cheat Sheet (BFS vs DFS)',
+          subject: 'Algorithms',
+          tag: 'Cheat Sheet',
+          content: '• BFS: Queue-based (FIFO). Ideal for shortest paths on unweighted graphs.\n• DFS: Stack / recursion-based (LIFO). Ideal for backtracking, cycle detection.\n• Time Complexity: O(V + E).'
+        },
+        {
+          id: 'n-2',
+          title: 'Integration by Parts & Trigonometric Substitutions',
+          subject: 'Calculus',
+          tag: 'Formula Guide',
+          content: '• Formula: ∫ u dv = u v - ∫ v du.\n• Rule of Thumb for choosing u: LIATE (Logarithmic, Inverse trig, Algebraic, Trigonometric, Exponential).\n• √(a² - x²) -> x = a sin(θ).'
+        },
+        {
+          id: 'n-3',
+          title: 'Rotational Dynamics & Moment of Inertia Table',
+          subject: 'Physics',
+          tag: 'Summary',
+          content: '• Torque: τ = I α = r × F.\n• Angular Momentum: L = I ω.\n• Solid Cylinder about axis: I = 1/2 M R².\n• Solid Sphere about diameter: I = 2/5 M R².'
+        }
+      ],
+      seniorQAs: [
+        {
+          id: 'qa-1',
+          senior: 'Arjun Sharma (CS \'24)',
+          student: 'Dev P.',
+          topic: 'How to manage exam day panic?',
+          answer: 'Practice the 4-7-8 breathing technique right before the paper starts. Read the whole paper once and start with the easiest question to build instant momentum!'
+        },
+        {
+          id: 'qa-2',
+          senior: 'Ananya Verma (Math \'25)',
+          student: 'Simran K.',
+          topic: 'Are derivations asked directly in Calculus finals?',
+          answer: 'Yes! Typically 2 out of 5 sections require standard Cauchy or Taylor series derivations. Memorize the step-by-step logic, not just the final expression.'
+        }
+      ]
+    };
+
+    let state = JSON.parse(localStorage.getItem('examease_state_v2')) || DEFAULT_DATA;
+    function persistState() {
+      localStorage.setItem('examease_state_v2', JSON.stringify(state));
+    }
+
+    // ----------------------------------------------------
+    // TAB SWITCHING
+    // ----------------------------------------------------
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`view-${tabId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('active-nav-pill');
+        btn.classList.add('hover:text-neon-cyan');
+      });
+      const activeBtn = document.getElementById(`nav-${tabId}`);
+      if (activeBtn) {
+        activeBtn.classList.add('active-nav-pill');
+        activeBtn.classList.remove('hover:text-neon-cyan');
+      }
+
+      if (tabId === 'wellness') {
+        renderWeeklyChart();
+      }
+      lucide.createIcons();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ----------------------------------------------------
+    // TIMER ENGINE
+    // ----------------------------------------------------
+    let timerDuration = 25 * 60;
+    let timerRemaining = 25 * 60;
+    let timerInterval = null;
+    let isTimerRunning = false;
+    let isBreakInterval = false;
+    let breakDuration = 5 * 60;
+    let currentSessionCycle = 1;
+
+    function setTimerMode(mode, focusMins, breakMins) {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      isBreakInterval = false;
+
+      if (mode === 'custom') {
+        focusMins = parseInt(document.getElementById('custom-focus-mins').value) || 30;
+        breakMins = parseInt(document.getElementById('custom-break-mins').value) || 5;
+      }
+
+      timerDuration = focusMins * 60;
+      timerRemaining = timerDuration;
+      breakDuration = breakMins * 60;
+
+      document.querySelectorAll('.timer-mode-btn').forEach(btn => {
+        btn.classList.remove('bg-cyan-400', 'text-midnight', 'font-bold');
+        btn.classList.add('text-slate-400');
+      });
+      const activeModeBtn = document.getElementById(`mode-${mode}`);
+      if (activeModeBtn) {
+        activeModeBtn.classList.add('bg-cyan-400', 'text-midnight', 'font-bold');
+        activeModeBtn.classList.remove('text-slate-400');
+      }
+
+      updateTimerDisplay();
+      updateTimerUIButtons();
+    }
+
+    function toggleTimer() {
+      if (isTimerRunning) {
+        pauseTimer();
+      } else {
+        startTimer();
+      }
+    }
+
+    function startTimer() {
+      isTimerRunning = true;
+      updateTimerUIButtons();
+
+      timerInterval = setInterval(() => {
+        if (timerRemaining > 0) {
+          timerRemaining--;
+          updateTimerDisplay();
+        } else {
+          handleTimerIntervalCompletion();
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      isTimerRunning = false;
+      clearInterval(timerInterval);
+      updateTimerUIButtons();
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      isBreakInterval = false;
+      timerRemaining = timerDuration;
+      updateTimerDisplay();
+      updateTimerUIButtons();
+    }
+
+    function skipTimerInterval() {
+      handleTimerIntervalCompletion();
+    }
+
+    function handleTimerIntervalCompletion() {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      playChimeAlert();
+
+      if (!isBreakInterval) {
+        state.studyMinutesToday += Math.round(timerDuration / 60);
+        persistState();
+        updateDashboardMetrics();
+
+        if (typeof confetti === 'function') {
+          confetti({ particleCount: 75, spread: 65, origin: { y: 0.7 } });
+        }
+
+        alert('🎉 Focus session completed! Time for a mindful break.');
+        isBreakInterval = true;
+        timerRemaining = breakDuration;
+        currentSessionCycle++;
+      } else {
+        alert('☕ Break is over. Ready to dive back in?');
+        isBreakInterval = false;
+        timerRemaining = timerDuration;
+      }
+
+      updateTimerDisplay();
+      updateTimerUIButtons();
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(timerRemaining / 60);
+      const secs = timerRemaining % 60;
+      const str = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+      const mainDisplay = document.getElementById('main-timer-time');
+      if (mainDisplay) mainDisplay.textContent = str;
+
+      const miniTimer = document.getElementById('mini-timer-text');
+      if (miniTimer) miniTimer.textContent = `${str} ${isTimerRunning ? 'Running' : 'Paused'}`;
+
+      const zenDisplay = document.getElementById('zen-clock-display');
+      if (zenDisplay) zenDisplay.textContent = str;
+
+      document.title = `(${str}) ExamEase — Prepare better. Stay balanced.`;
+
+      const circle = document.getElementById('timer-svg-circle');
+      if (circle) {
+        const total = isBreakInterval ? breakDuration : timerDuration;
+        const fraction = timerRemaining / total;
+        const circumference = 264;
+        circle.style.strokeDashoffset = circumference * (1 - fraction);
+        circle.style.stroke = isBreakInterval ? '#10b981' : '#00f0ff';
+      }
+
+      const label = document.getElementById('main-timer-label');
+      if (label) {
+        label.textContent = isBreakInterval ? '☕ Rest & Rehydrate' : '🎯 Focus Period';
+        label.className = isBreakInterval ? 'text-xs uppercase tracking-widest text-emerald-400 font-bold mt-1' : 'text-xs uppercase tracking-widest text-neon-cyan font-bold mt-1';
+      }
+    }
+
+    function updateTimerUIButtons() {
+      const playIcon = isTimerRunning ? 'pause' : 'play';
+      const playText = isTimerRunning ? 'Pause Session' : 'Start Focus';
+
+      const mainBtn = document.getElementById('main-timer-play-btn');
+      const mainBtnText = document.getElementById('main-timer-btn-text');
+      if (mainBtn && mainBtnText) {
+        mainBtnText.textContent = playText;
+      }
+
+      const zenBtn = document.getElementById('zen-play-btn');
+      if (zenBtn) {
+        zenBtn.innerHTML = `<i data-lucide="${playIcon}" class="w-4 h-4"></i> ${isTimerRunning ? 'Pause' : 'Resume'}`;
+      }
+
+      lucide.createIcons();
+    }
+
+    // ----------------------------------------------------
+    // WEB AUDIO API SYNTHESIZER
+    // ----------------------------------------------------
+    let audioCtx = null;
+    let ambientSource = null;
+    let activeAmbientType = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      return audioCtx;
+    }
+
+    function playChimeAlert() {
+      try {
+        const ctx = getAudioContext();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+        osc.frequency.setValueAtTime(880, ctx.currentTime + 0.25);
+
+        gain.gain.setValueAtTime(0.3, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.9);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start();
+        osc.stop(ctx.currentTime + 0.9);
+      } catch (e) {}
+    }
+
+    function toggleAmbientSound(type) {
+      const ctx = getAudioContext();
+
+      if (activeAmbientType === type) {
+        stopAmbientSound();
+        return;
+      }
+
+      stopAmbientSound();
+      activeAmbientType = type;
+
+      const bufferSize = ctx.sampleRate * 2;
+      const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+
+      if (type === 'white') {
+        for (let i = 0; i < bufferSize; i++) {
+          output[i] = Math.random() * 2 - 1;
+        }
+      } else if (type === 'rain') {
+        let lastOut = 0.0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          output[i] = (lastOut + 0.02 * white) / 1.02;
+          lastOut = output[i];
+          output[i] *= 2.5;
+        }
+      } else if (type === 'lofi') {
+        for (let i = 0; i < bufferSize; i++) {
+          output[i] = Math.sin(i * 0.01) * 0.15 + (Math.random() * 0.05);
+        }
+      }
+
+      const whiteNoise = ctx.createBufferSource();
+      whiteNoise.buffer = noiseBuffer;
+      whiteNoise.loop = true;
+
+      const gainNode = ctx.createGain();
+      gainNode.gain.value = 0.15;
+
+      whiteNoise.connect(gainNode);
+      gainNode.connect(ctx.destination);
+
+      whiteNoise.start();
+      ambientSource = whiteNoise;
+
+      document.querySelectorAll('.sound-btn').forEach(btn => btn.classList.remove('border-cyan-400', 'bg-cyan-500/10'));
+      document.getElementById(`btn-sound-${type}`)?.classList.add('border-cyan-400', 'bg-cyan-500/10');
+      document.getElementById('sound-status-tag').textContent = `Playing: ${type.toUpperCase()}`;
+    }
+
+    function stopAmbientSound() {
+      if (ambientSource) {
+        try { ambientSource.stop(); } catch(e){}
+        ambientSource = null;
+      }
+      activeAmbientType = null;
+      document.querySelectorAll('.sound-btn').forEach(btn => btn.classList.remove('border-cyan-400', 'bg-cyan-500/10'));
+      const statusTag = document.getElementById('sound-status-tag');
+      if (statusTag) statusTag.textContent = 'Off';
+    }
+
+    // ----------------------------------------------------
+    // TO-DO LIST MANAGEMENT
+    // ----------------------------------------------------
+    let currentTaskFilter = 'all';
+
+    function renderTasks() {
+      const fullList = document.getElementById('full-todo-list');
+      let filtered = state.tasks;
+      if (currentTaskFilter === 'active') filtered = state.tasks.filter(t => !t.completed);
+      if (currentTaskFilter === 'completed') filtered = state.tasks.filter(t => t.completed);
+
+      if (fullList) {
+        if (filtered.length === 0) {
+          fullList.innerHTML = `<div class="p-6 text-center text-slate-500 text-xs">No tasks found for filter "${currentTaskFilter}".</div>`;
+        } else {
+          fullList.innerHTML = filtered.map(task => `
+            <div class="glass-card p-3 rounded-xl flex items-center justify-between gap-3 group transition-all ${task.completed ? 'opacity-50' : ''}">
+              <div class="flex items-center gap-3 flex-1">
+                <input type="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleTaskCompletion('${task.id}')" class="h-4 w-4 rounded border-slate-700 bg-surfaceElevated text-cyan-400 focus:ring-cyan-400 cursor-pointer">
+                <span class="text-xs text-slate-200 ${task.completed ? 'line-through text-slate-500' : 'font-medium'}">${escapeHTML(task.text)}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-surfaceElevated text-slate-300 border border-slate-700">${task.subject}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded ${task.priority === 'high' ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20' : task.priority === 'medium' ? 'bg-amber-500/10 text-amber-300 border border-amber-500/20' : 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/20'}">
+                  ${task.priority.toUpperCase()}
+                </span>
+                <button onclick="deleteTask('${task.id}')" class="text-slate-500 hover:text-rose-400 p-1 opacity-0 group-hover:opacity-100 transition-opacity" title="Delete">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      updateDashboardMetrics();
+      lucide.createIcons();
+    }
+
+    function addNewTask() {
+      const input = document.getElementById('new-task-input');
+      const subject = document.getElementById('new-task-subject').value;
+      const priority = document.getElementById('new-task-priority').value;
+
+      if (!input.value.trim()) return;
+
+      const newTask = {
+        id: 't-' + Date.now(),
+        text: input.value.trim(),
+        subject: subject,
+        priority: priority,
+        completed: false
+      };
+
+      state.tasks.unshift(newTask);
+      persistState();
+      input.value = '';
+      renderTasks();
+    }
+
+    function toggleTaskCompletion(taskId) {
+      const task = state.tasks.find(t => t.id === taskId);
+      if (task) {
+        task.completed = !task.completed;
+        persistState();
+        renderTasks();
+
+        if (task.completed && typeof confetti === 'function') {
+          confetti({ particleCount: 30, spread: 45, origin: { y: 0.8 } });
+        }
+      }
+    }
+
+    function deleteTask(taskId) {
+      state.tasks = state.tasks.filter(t => t.id !== taskId);
+      persistState();
+      renderTasks();
+    }
+
+    function filterTasks(type) {
+      currentTaskFilter = type;
+      document.querySelectorAll('.task-filter').forEach(btn => {
+        btn.classList.remove('bg-cyan-400', 'text-midnight', 'font-bold');
+        btn.classList.add('text-slate-400');
+      });
+      event.target.classList.add('bg-cyan-400', 'text-midnight', 'font-bold');
+      event.target.classList.remove('text-slate-400');
+      renderTasks();
+    }
+
+    // ----------------------------------------------------
+    // EXAM COUNTDOWNS & SCHEDULE
+    // ----------------------------------------------------
+    function renderExams() {
+      const grid = document.getElementById('exam-cards-grid');
+      if (!grid) return;
+
+      grid.innerHTML = state.exams.map(exam => {
+        const daysRemaining = Math.max(0, Math.ceil((new Date(exam.date) - new Date()) / (1000 * 60 * 60 * 24)));
+        const isUrgent = daysRemaining <= 5;
+
+        return `
+          <div class="glass-card rounded-2xl p-5 space-y-3 flex flex-col justify-between border-l-4 ${isUrgent ? 'border-l-amber-400 bg-amber-500/5' : 'border-l-cyan-400'}">
+            <div>
+              <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+                <span class="font-bold font-mono uppercase tracking-wider text-[10px] ${isUrgent ? 'text-amber-400' : 'text-neon-cyan'}">
+                  ${daysRemaining === 0 ? 'Today!' : daysRemaining + ' Days Left'}
+                </span>
+                <span class="text-[10px] text-slate-500">${new Date(exam.date).toLocaleDateString()}</span>
+              </div>
+              <h3 class="font-bold text-white text-sm leading-snug">${escapeHTML(exam.title)}</h3>
+              <p class="text-xs text-slate-400 mt-1 flex items-center gap-1">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-500"></i> ${escapeHTML(exam.venue)} • ${escapeHTML(exam.time)}
+              </p>
+            </div>
+
+            <div class="space-y-1.5 pt-2 border-t border-slate-800">
+              <div class="flex justify-between text-[11px] text-slate-400 font-medium">
+                <span>Readiness</span>
+                <span class="font-bold text-white font-mono">${exam.syllabus}%</span>
+              </div>
+              <div class="w-full bg-surfaceElevated h-1.5 rounded-full overflow-hidden">
+                <div class="bg-gradient-to-r from-blue-500 to-neon-cyan h-full rounded-full" style="width: ${exam.syllabus}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function openExamModal() { document.getElementById('modal-add-exam').classList.remove('hidden'); }
+    function closeExamModal() { document.getElementById('modal-add-exam').classList.add('hidden'); }
+
+    function saveNewExam(e) {
+      e.preventDefault();
+      const title = document.getElementById('exam-input-title').value;
+      const date = document.getElementById('exam-input-date').value;
+      const time = document.getElementById('exam-input-time').value;
+      const venue = document.getElementById('exam-input-venue').value;
+      const syllabus = parseInt(document.getElementById('exam-input-syllabus').value) || 50;
+
+      state.exams.push({
+        id: 'ex-' + Date.now(),
+        title, date, time, venue, syllabus
+      });
+      state.exams.sort((a,b) => new Date(a.date) - new Date(b.date));
+      persistState();
+      renderExams();
+      closeExamModal();
+      document.getElementById('form-add-exam').reset();
+    }
+
+    function updateCountdownClock() {
+      if (state.exams.length === 0) return;
+      const nextExam = state.exams[0];
+      const diff = new Date(nextExam.date) - new Date();
+
+      if (diff <= 0) {
+        document.getElementById('hud-exam-countdown').textContent = 'Exam Today!';
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      document.getElementById('hud-exam-countdown').textContent = `${d}d ${h}h Left`;
+    }
+    setInterval(updateCountdownClock, 1000);
+
+    // ----------------------------------------------------
+    // NOTES & STUDY MATERIAL HUB
+    // ----------------------------------------------------
+    let currentNoteSubjectFilter = 'all';
+
+    function renderNotes() {
+      const grid = document.getElementById('notes-cards-grid');
+      if (!grid) return;
+
+      let filtered = state.notes;
+      if (currentNoteSubjectFilter !== 'all') {
+        filtered = state.notes.filter(n => n.subject === currentNoteSubjectFilter);
+      }
+
+      const query = document.getElementById('notes-search-input')?.value.toLowerCase().trim() || '';
+      if (query) {
+        filtered = filtered.filter(n => n.title.toLowerCase().includes(query) || n.content.toLowerCase().includes(query));
+      }
+
+      grid.innerHTML = filtered.map(note => `
+        <div class="glass-card rounded-2xl p-5 space-y-3 flex flex-col justify-between hover:border-cyan-400 transition-all">
+          <div>
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="px-2 py-0.5 rounded bg-cyan-500/10 text-neon-cyan font-semibold border border-cyan-500/20 text-[10px]">${note.tag}</span>
+              <span class="text-slate-400 text-[10px] font-mono">${note.subject}</span>
+            </div>
+            <h3 class="font-bold text-white text-sm leading-snug">${escapeHTML(note.title)}</h3>
+            <p class="text-xs text-slate-300 mt-2 whitespace-pre-line leading-relaxed font-mono bg-surfaceElevated p-2.5 rounded-xl border border-slate-800">${escapeHTML(note.content)}</p>
+          </div>
+
+          <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-xs">
+            <button onclick="copyNoteContent('${note.id}')" class="text-neon-cyan hover:underline font-semibold flex items-center gap-1">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Cheat Sheet
+            </button>
+            <button onclick="deleteNote('${note.id}')" class="text-slate-500 hover:text-rose-400">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function searchNotes() { renderNotes(); }
+
+    function filterNotesBySubject(subject) {
+      currentNoteSubjectFilter = subject;
+      document.querySelectorAll('.note-filter').forEach(btn => {
+        btn.classList.remove('bg-cyan-400', 'text-midnight', 'font-bold');
+        btn.classList.add('glass-card', 'text-slate-300');
+      });
+      event.target.classList.add('bg-cyan-400', 'text-midnight', 'font-bold');
+      event.target.classList.remove('glass-card', 'text-slate-300');
+      renderNotes();
+    }
+
+    function openNoteModal() { document.getElementById('modal-add-note').classList.remove('hidden'); }
+    function closeNoteModal() { document.getElementById('modal-add-note').classList.add('hidden'); }
+
+    function saveNewNote(e) {
+      e.preventDefault();
+      const title = document.getElementById('note-input-title').value;
+      const subject = document.getElementById('note-input-subject').value;
+      const tag = document.getElementById('note-input-tag').value;
+      const content = document.getElementById('note-input-content').value;
+
+      state.notes.unshift({ id: 'n-' + Date.now(), title, subject, tag, content });
+      persistState();
+      renderNotes();
+      closeNoteModal();
+      document.getElementById('form-add-note').reset();
+    }
+
+    function deleteNote(id) {
+      state.notes = state.notes.filter(n => n.id !== id);
+      persistState();
+      renderNotes();
+    }
+
+    function copyNoteContent(id) {
+      const note = state.notes.find(n => n.id === id);
+      if (note) {
+        navigator.clipboard.writeText(`${note.title}\n\n${note.content}`);
+        alert('📋 Copied cheat sheet note to clipboard!');
+      }
+    }
+
+    // ----------------------------------------------------
+    // WELLNESS (WATER, MEALS, MOOD)
+    // ----------------------------------------------------
+    function renderWaterTrackers() {
+      const wellnessContainer = document.getElementById('wellness-glasses-interactive');
+
+      const iconsHTML = Array.from({ length: 8 }, (_, i) => {
+        const isFilled = i < state.waterGlasses;
+        return `
+          <button onclick="toggleGlass(${i})" class="p-1 rounded-lg transition-transform hover:scale-110" title="Glass ${i + 1} (250ml)">
+            <svg class="w-5 h-5 ${isFilled ? 'text-sky-400 fill-sky-400 drop-shadow-[0_0_8px_rgba(56,189,248,0.6)]' : 'text-slate-600 fill-slate-800'}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 12H9L8 4z" />
+            </svg>
+          </button>
+        `;
+      }).join('');
+
+      if (wellnessContainer) wellnessContainer.innerHTML = iconsHTML;
+
+      const ml = state.waterGlasses * 250;
+      document.getElementById('wellness-water-status').textContent = `${ml} ml (${state.waterGlasses}/8)`;
+      document.getElementById('wellness-glass-count').textContent = `${state.waterGlasses} of 8 Glasses`;
+      document.getElementById('mini-water-text').textContent = `${ml} ml (${state.waterGlasses}/8)`;
+      document.getElementById('hud-water').textContent = `${ml} ml (${state.waterGlasses}/8)`;
+    }
+
+    function toggleGlass(index) {
+      if (state.waterGlasses === index + 1) {
+        state.waterGlasses = index;
+      } else {
+        state.waterGlasses = index + 1;
+      }
+      persistState();
+      renderWaterTrackers();
+
+      if (state.waterGlasses === 8 && typeof confetti === 'function') {
+        confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } });
+      }
+    }
+
+    function addWaterGlass() {
+      if (state.waterGlasses < 8) {
+        state.waterGlasses++;
+        persistState();
+        renderWaterTrackers();
+      }
+    }
+
+    function resetWater() {
+      state.waterGlasses = 0;
+      persistState();
+      renderWaterTrackers();
+    }
+
+    function updateMealsState() {
+      state.meals.breakfast = document.getElementById('meal-breakfast').checked;
+      state.meals.lunch = document.getElementById('meal-lunch').checked;
+      state.meals.dinner = document.getElementById('meal-dinner').checked;
+      persistState();
+
+      const count = Object.values(state.meals).filter(Boolean).length;
+      document.getElementById('meals-completed-tag').textContent = `${count}/3 Logged`;
+      updateDashboardMetrics();
+    }
+
+    function setMood(emoji, label) {
+      state.currentMood.emoji = emoji;
+      state.currentMood.label = label;
+      document.querySelectorAll('.mood-btn').forEach(btn => btn.classList.remove('bg-pink-500/20', 'border-pink-400', 'scale-105'));
+      event.target.classList.add('bg-pink-500/20', 'border-pink-400', 'scale-105');
+      updateDashboardMetrics();
+    }
+
+    function saveMoodCheckin() {
+      const noteInput = document.getElementById('mood-note-input');
+      state.currentMood.note = noteInput.value.trim();
+      persistState();
+      updateDashboardMetrics();
+      alert(`✨ Mood logged: ${state.currentMood.emoji} ${state.currentMood.label}`);
+    }
+
+    // ----------------------------------------------------
+    // SENIOR CONNECT Q&A
+    // ----------------------------------------------------
+    function renderSeniorQA() {
+      const list = document.getElementById('senior-qa-list');
+      if (!list) return;
+
+      list.innerHTML = state.seniorQAs.map(qa => `
+        <div class="p-4 rounded-2xl bg-surfaceElevated border border-slate-800 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-white">Q: ${escapeHTML(qa.topic)}</span>
+            <span class="text-[10px] text-slate-400">Asked by ${escapeHTML(qa.student)}</span>
+          </div>
+          <p class="text-xs text-slate-300 bg-midnight p-3 rounded-xl border border-slate-800/80 leading-relaxed">
+            <strong class="text-neon-cyan">${escapeHTML(qa.senior)}:</strong> "${escapeHTML(qa.answer)}"
+          </p>
+        </div>
+      `).join('');
+    }
+
+    function openAskSeniorModal(seniorName = 'Any Available Senior') {
+      document.getElementById('senior-target-name').value = seniorName;
+      document.getElementById('modal-ask-senior').classList.remove('hidden');
+    }
+    function closeAskSeniorModal() { document.getElementById('modal-ask-senior').classList.add('hidden'); }
+
+    function submitSeniorQuestion(e) {
+      e.preventDefault();
+      const senior = document.getElementById('senior-target-name').value;
+      const topic = document.getElementById('senior-q-topic').value;
+      const details = document.getElementById('senior-q-details').value;
+
+      state.seniorQAs.unshift({
+        id: 'qa-' + Date.now(),
+        senior: senior === 'Any Available Senior' ? 'Arjun Sharma (CS \'24)' : senior,
+        student: 'Alex (You)',
+        topic,
+        answer: `Great question! Break down ${topic} into 20-minute review sprints. Feel free to ping me after 6 PM if you need past paper notes!`
+      });
+
+      persistState();
+      renderSeniorQA();
+      closeAskSeniorModal();
+      document.getElementById('form-ask-senior').reset();
+      alert('💬 Question posted! Senior mentor response logged.');
+    }
+
+    // ----------------------------------------------------
+    // ZEN FOCUS MODE
+    // ----------------------------------------------------
+    function openFocusMode() {
+      document.getElementById('modal-focus-zen').classList.remove('hidden');
+      const subjectSelect = document.getElementById('timer-subject-select');
+      if (subjectSelect) {
+        document.getElementById('zen-subject-label').textContent = subjectSelect.options[subjectSelect.selectedIndex].text;
+      }
+    }
+    function closeFocusMode() {
+      document.getElementById('modal-focus-zen').classList.add('hidden');
+    }
+
+    // ----------------------------------------------------
+    // DASHBOARD HUD & BALANCE METRICS
+    // ----------------------------------------------------
+    function updateDashboardMetrics() {
+      const hours = (state.studyMinutesToday / 60).toFixed(1);
+      document.getElementById('hud-study-time').textContent = `${hours} / ${state.dailyTargetHours} Hours`;
+
+      const doneTasks = state.tasks.filter(t => t.completed).length;
+      document.getElementById('mini-tasks-text').textContent = `${doneTasks} of ${state.tasks.length} Done`;
+
+      document.getElementById('mini-mood-text').textContent = `${state.currentMood.emoji} ${state.currentMood.label}`;
+      document.getElementById('hud-streak').textContent = `${state.streak} Days Strong 🔥`;
+
+      const studyScore = Math.min(1, (state.studyMinutesToday / (state.dailyTargetHours * 60))) * 40;
+      const waterScore = (state.waterGlasses / 8) * 20;
+      const mealsScore = (Object.values(state.meals).filter(Boolean).length / 3) * 20;
+      const moodScore = (state.currentMood.emoji === '🤩' || state.currentMood.emoji === '😊') ? 20 : 12;
+
+      const balancePercent = Math.round(studyScore + waterScore + mealsScore + moodScore);
+      document.getElementById('hud-balance').textContent = `${balancePercent}% (Optimal)`;
+    }
+
+    // ----------------------------------------------------
+    // WEEKLY CANVAS SUMMARY CHART
+    // ----------------------------------------------------
+    function renderWeeklyChart() {
+      const canvas = document.getElementById('weeklySummaryChart');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      canvas.width = canvas.parentElement.clientWidth;
+      canvas.height = 200;
+
+      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      const studyHours = [3.0, 4.2, 3.5, 2.5, 4.0, 1.5, 0.5];
+      const maxVal = 5.0;
+
+      const paddingLeft = 35;
+      const paddingBottom = 25;
+      const chartWidth = canvas.width - paddingLeft - 20;
+      const chartHeight = canvas.height - paddingBottom - 20;
+      const barWidth = chartWidth / days.length - 18;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(paddingLeft, chartHeight + 10);
+      ctx.lineTo(canvas.width - 20, chartHeight + 10);
+      ctx.stroke();
+
+      days.forEach((day, i) => {
+        const x = paddingLeft + i * (chartWidth / days.length) + 8;
+        const h = (studyHours[i] / maxVal) * chartHeight;
+        const y = chartHeight + 10 - h;
+
+        ctx.fillStyle = (i === 3) ? '#00f0ff' : '#0284c7';
+        ctx.beginPath();
+        ctx.roundRect(x, y, barWidth, h, [6, 6, 0, 0]);
+        ctx.fill();
+
+        ctx.fillStyle = '#64748b';
+        ctx.font = '10px "Space Grotesk", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(day, x + barWidth / 2, canvas.height - 8);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 9px "Space Grotesk", sans-serif';
+        ctx.fillText(`${studyHours[i]}h`, x + barWidth / 2, y - 4);
+      });
+    }
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTasks();
+      renderExams();
+      renderNotes();
+      renderWaterTrackers();
+      renderSeniorQA();
+      updateCountdownClock();
+      updateDashboardMetrics();
+      renderWeeklyChart();
+      lucide.createIcons();
+    });
+
+    window.addEventListener('resize', () => {
+      renderWeeklyChart();
+    });
+  </script>
+</body>
+</html>
